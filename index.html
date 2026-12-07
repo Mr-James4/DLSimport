@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DL IMPORT EXPORT | Votre partenaire pour un commerce sans frontières</title>
+    <meta name="description" content="DL IMPORT EXPORT, fondée en 2017. Achat et vente en gros et au détail. Entrepôts en Turquie, Chine et Corée. Direction générale aux USA.">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES CSS --- */
+        :root {
+            --noir: #0a0a0a;
+            --or: #D4AF37;
+            --bleu: #0056B3;
+            --blanc: #ffffff;
+            --gris-clair: #f4f4f4;
+            --gris-fonce: #1a1a1a;
+            --rouge: #e63946;
+            --vert: #25D366;
+        }
+
+        /* --- RESET & BASE --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--noir); color: var(--blanc); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- HEADER & NAVIGATION --- */
+        header { background-color: rgba(10, 10, 10, 0.95); position: fixed; width: 100%; top: 0; z-index: 1000; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--or); backdrop-filter: blur(10px); }
+        .logo-container { display: flex; align-items: center; gap: 15px; }
+        .logo-container img { height: 50px; }
+        .logo-text { font-size: 1.2rem; font-weight: 700; color: var(--or); letter-spacing: 1px; }
+        nav ul { display: flex; gap: 30px; align-items: center; }
+        nav a { font-weight: 400; transition: color 0.3s; }
+        nav a:hover { color: var(--or); }
+        .btn-nav { background-color: var(--bleu); padding: 10px 20px; border-radius: 5px; font-weight: 700; transition: background 0.3s; }
+        .btn-nav:hover { background-color: var(--or); color: var(--noir); }
+
+        /* --- HERO SECTION --- */
+        .hero { height: 100vh; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?q=80&w=1920&auto=format&fit=crop') center/cover; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; color: var(--or); text-transform: uppercase; }
+        .hero p { font-size: 1.5rem; margin-bottom: 30px; font-style: italic; }
+        .btn-main { background-color: var(--or); color: var(--noir); padding: 15px 30px; border-radius: 5px; font-size: 1.2rem; font-weight: 700; transition: transform 0.3s, background 0.3s; }
+        .btn-main:hover { transform: scale(1.05); background-color: var(--bleu); color: var(--blanc); }
+
+        /* --- SECTION A PROPOS & LOGISTIQUE --- */
+        .about { padding: 80px 5%; background-color: var(--gris-fonce); text-align: center; }
+        .section-title { font-size: 2.5rem; color: var(--or); margin-bottom: 40px; text-transform: uppercase; }
+        .about-content { max-width: 800px; margin: 0 auto 50px auto; font-size: 1.1rem; }
+        .entrepots { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-top: 30px; }
+        .entrepot-item { background: var(--noir); padding: 20px 40px; border-radius: 10px; border: 1px solid var(--bleu); }
+        .entrepot-item i { font-size: 2rem; color: var(--or); margin-bottom: 10px; }
+
+        /* --- SECTION PRODUITS --- */
+        .products { padding: 80px 5%; background-color: var(--noir); }
+        
+        /* Barre de recherche */
+        .search-bar { display: flex; justify-content: center; margin-bottom: 30px; }
+        .search-bar input { width: 100%; max-width: 600px; padding: 15px 20px; border-radius: 30px; border: 2px solid var(--or); background: var(--gris-fonce); color: var(--blanc); font-size: 1rem; outline: none; font-family: 'Montserrat', sans-serif; }
+        .search-bar input::placeholder { color: #888; }
+
+        /* Filtres par catégories */
+        .filters { display: flex; justify-content: center; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+        .filter-btn { background: transparent; border: 1px solid var(--or); color: var(--blanc); padding: 8px 15px; cursor: pointer; border-radius: 5px; font-family: 'Montserrat', sans-serif; transition: all 0.3s; font-size: 0.9rem; display: flex; align-items: center; gap: 6px; }
+        .filter-btn.active, .filter-btn:hover { background: var(--or); color: var(--noir); font-weight: 700; }
+        .filter-btn i { font-size: 0.85rem; }
+
+        /* Tri */
+        .sort-bar { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; flex-wrap: wrap; }
+        .sort-bar label { font-size: 0.9rem; color: #ccc; display: flex; align-items: center; gap: 8px; }
+        .sort-bar select { background: var(--gris-fonce); color: var(--blanc); border: 1px solid var(--or); padding: 8px 12px; border-radius: 5px; font-family: 'Montserrat', sans-serif; font-size: 0.9rem; cursor: pointer; outline: none; }
+
+        /* Grille de produits */
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 25px; }
+        .product-card { background: var(--gris-fonce); border-radius: 10px; overflow: hidden; transition: transform 0.3s, box-shadow 0.3s; border: 1px solid #333; display: flex; flex-direction: column; position: relative; }
+        .product-card:hover { transform: translateY(-8px); border-color: var(--or); box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2); }
+
+        /* Animation d'apparition au scroll */
+        .product-card.fade-in { animation: fadeInUp 0.6s ease forwards; opacity: 0; transform: translateY(30px); }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* ===== CARROUSEL D'IMAGES AMÉLIORÉ ===== */
+        .carousel {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            background-color: #111;
+            cursor: zoom-in;
+        }
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.4s ease-in-out;
+        }
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #0a0a0a;
+        }
+        .carousel-slide .placeholder-icon {
+            font-size: 4rem;
+            color: #555;
+        }
+        /* Flèches de navigation */
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.7);
+            color: var(--or);
+            border: 1px solid var(--or);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            z-index: 3;
+            transition: background 0.3s, transform 0.3s;
+            opacity: 0.85;
+        }
+        .carousel-btn:hover { background: var(--or); color: var(--noir); transform: translateY(-50%) scale(1.1); opacity: 1; }
+        .carousel-btn.prev { left: 10px; }
+        .carousel-btn.next { right: 10px; }
+
+        /* Compteur d'images */
+        .carousel-counter {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0,0,0,0.8);
+            color: var(--or);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            z-index: 3;
+            border: 1px solid var(--or);
+        }
+
+        /* Badge de statut (URGENT, PROMO, etc.) */
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            padding: 5px 12px;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 3;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        .badge-urgent { background: var(--rouge); color: white; animation: pulseBadge 1.5s infinite; }
+        .badge-promo { background: var(--or); color: var(--noir); }
+        .badge-new { background: var(--bleu); color: white; }
+        .badge-stock { background: #ff8c00; color: white; }
+
+        @keyframes pulseBadge {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* Miniatures (thumbnails) */
+        .carousel-thumbs {
+            display: flex;
+            gap: 6px;
+            padding: 8px;
+            background: #0f0f0f;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--or) #1a1a1a;
+        }
+        .carousel-thumbs::-webkit-scrollbar { height: 6px; }
+        .carousel-thumbs::-webkit-scrollbar-track { background: #1a1a1a; }
+        .carousel-thumbs::-webkit-scrollbar-thumb { background: var(--or); border-radius: 3px; }
+        .thumb {
+            min-width: 50px;
+            width: 50px;
+            height: 45px;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s, transform 0.2s;
+            flex-shrink: 0;
+            background: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #555;
+            font-size: 0.8rem;
+        }
+        .thumb:hover { transform: scale(1.08); }
+        .thumb.active { border-color: var(--or); box-shadow: 0 0 8px rgba(212, 175, 55, 0.5); }
+        .thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+        .product-info { padding: 20px; text-align: center; flex-grow: 1; display: flex; flex-direction: column; }
+        .product-info h3 { color: var(--or); margin-bottom: 10px; font-size: 1.05rem; line-height: 1.4; }
+
+        /* ===== DESCRIPTION TRONQUÉE + VOIR PLUS ===== */
+        .product-desc {
+            font-size: 0.85rem;
+            color: #bbb;
+            margin-bottom: 12px;
+            text-align: left;
+            position: relative;
+        }
+        .product-desc .desc-text {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+        .product-desc.expanded .desc-text {
+            display: block;
+            -webkit-line-clamp: unset;
+            line-clamp: unset;
+            overflow: visible;
+        }
+        .btn-voir-plus {
+            background: none;
+            border: none;
+            color: var(--or);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            padding: 4px 0;
+            margin-top: 4px;
+            text-decoration: underline;
+            transition: color 0.3s;
+        }
+        .btn-voir-plus:hover { color: var(--blanc); }
+
+        .prices { margin-bottom: 15px; background: #111; padding: 10px; border-radius: 5px; }
+        .price-unit { font-size: 0.9rem; color: #ccc; }
+        .price-unit strong { color: var(--blanc); font-size: 1.1rem; }
+        .price-wholesale { font-size: 0.9rem; color: #ccc; margin-top: 5px; }
+        .price-wholesale strong { color: var(--vert); font-size: 1.1rem; }
+
+        .btn-buy { display: inline-block; background: var(--vert); color: var(--blanc); padding: 12px 20px; border-radius: 5px; font-weight: 700; transition: background 0.3s, transform 0.2s; cursor: pointer; border: none; font-family: 'Montserrat', sans-serif; font-size: 1rem; margin-bottom: 8px; }
+        .btn-buy:hover { background: #128C7E; transform: scale(1.02); }
+        .btn-buy i { margin-right: 8px; }
+
+        /* Bouton partager */
+        .btn-share {
+            display: inline-block;
+            background: transparent;
+            color: var(--or);
+            border: 1px solid var(--or);
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .btn-share:hover { background: var(--or); color: var(--noir); }
+        .btn-share i { margin-right: 5px; }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .lightbox.active { display: flex; }
+        .lightbox-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.3);
+        }
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: var(--or);
+            cursor: pointer;
+            background: none;
+            border: none;
+            transition: transform 0.3s;
+            z-index: 10;
+        }
+        .lightbox-close:hover { transform: scale(1.2) rotate(90deg); }
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--or);
+            border: 2px solid var(--or);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.3rem;
+            transition: background 0.3s;
+        }
+        .lightbox-nav:hover { background: var(--or); color: var(--noir); }
+        .lightbox-nav.prev { left: 20px; }
+        .lightbox-nav.next { right: 20px; }
+        .lightbox-counter {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--or);
+            font-weight: 700;
+            font-size: 1rem;
+            background: rgba(0,0,0,0.6);
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--or);
+        }
+
+        /* --- SECTION AVIS CLIENTS --- */
+        .reviews { padding: 80px 5%; background-color: var(--gris-fonce); text-align: center; }
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 25px; margin-top: 40px; }
+        .review-card { background: var(--noir); padding: 25px; border-radius: 10px; text-align: left; border-left: 4px solid var(--or); position: relative; transition: transform 0.3s; }
+        .review-card:hover { transform: translateY(-5px); }
+        .review-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
+        .review-avatar { width: 50px; height: 50px; border-radius: 50%; background-color: var(--bleu); display: flex; justify-content: center; align-items: center; font-weight: 700; font-size: 1.2rem; color: var(--blanc); }
+        .review-author { font-weight: 700; color: var(--or); }
+        .review-location { font-size: 0.8rem; color: #888; }
+        .review-stars { color: #FFD700; margin-bottom: 10px; font-size: 0.9rem; }
+        .review-text { font-size: 0.95rem; color: #ccc; font-style: italic; line-height: 1.5; }
+        .review-date { font-size: 0.8rem; color: #666; margin-top: 15px; text-align: right; }
+
+        /* --- FOOTER --- */
+        footer { background-color: #050505; padding: 50px 5% 20px 5%; text-align: center; border-top: 2px solid var(--bleu); }
+        .footer-content { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 30px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--or); margin-bottom: 15px; font-size: 1.2rem; }
+        .footer-col p { margin-bottom: 10px; color: #ccc; }
+        .social-icons { display: flex; justify-content: center; gap: 20px; margin-top: 15px; }
+        .social-icons a { display: flex; align-items: center; justify-content: center; width: 45px; height: 45px; background: var(--gris-fonce); border-radius: 50%; font-size: 1.5rem; transition: all 0.3s; }
+        .social-icons a:hover { transform: translateY(-5px); }
+        .fa-whatsapp { color: var(--vert); }
+        .fa-facebook { color: #1877F2; }
+        /* .fa-facebook-messenger { color: #0084FF; } */
+        .footer-bottom { border-top: 1px solid #333; padding-top: 20px; font-size: 0.9rem; color: #888; }
+
+        /* --- BOUTON WHATSAPP FLOTTANT --- */
+        .whatsapp-float { position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px; background-color: var(--vert); color: #FFF; border-radius: 50px; text-align: center; font-size: 35px; box-shadow: 2px 2px 10px rgba(0,0,0,0.5); z-index: 1000; display: flex; align-items: center; justify-content: center; transition: transform 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; padding: 15px; }
+            nav ul { gap: 15px; font-size: 0.9rem; flex-wrap: wrap; justify-content: center; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
+            .carousel { height: 280px; }
+            .carousel-btn { width: 34px; height: 34px; font-size: 0.75rem; }
+            .lightbox-nav { width: 40px; height: 40px; font-size: 1rem; }
+            .lightbox-nav.prev { left: 8px; }
+            .lightbox-nav.next { right: 8px; }
+            .thumb { min-width: 45px; width: 45px; height: 40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo-container">
+            <img src="logo.jpeg" alt="DL Import Export Logo" onerror="this.style.display='none'">
+            <span class="logo-text">DL IMPORT EXPORT</span>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#apropos">À Propos</a></li>
+                <li><a href="#produits">Catalogue</a></li>
+                <li><a href="#avis">Avis Clients</a></li>
+                <li><a href="#contact" class="btn-nav">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="accueil" class="hero">
+        <h1>Commerce Sans Frontières</h1>
+        <p>Votre partenaire de confiance depuis 2017</p>
+        <a href="#produits" class="btn-main">Explorer le Catalogue</a>
+    </section>
+
+    <!-- A PROPOS & LOGISTIQUE -->
+    <section id="apropos" class="about">
+        <h2 class="section-title">Qui sommes-nous ?</h2>
+        <div class="about-content">
+            <p>Fondée en <strong>2017</strong>, <strong>DL IMPORT EXPORT</strong> est spécialisée dans l'importation et l'exportation de marchandises de qualité supérieure. Notre direction générale est aux <strong>États-Unis</strong>, avec des entrepôts stratégiques en <strong>Turquie, Chine et Corée du Sud</strong>.</p>
+            <p>Nous proposons des prix unitaires pour les particuliers et des <strong>tarifs de gros très compétitifs</strong> pour les revendeurs et entreprises.</p>
+        </div>
+        
+        <div class="entrepots">
+            <div class="entrepot-item"><i class="fas fa-map-marker-alt"></i><h3>Direction</h3><p>🇺🇸 États-Unis</p></div>
+            <div class="entrepot-item"><i class="fas fa-warehouse"></i><h3>Entrepôt</h3><p>🇹🇷 Turquie</p></div>
+            <div class="entrepot-item"><i class="fas fa-warehouse"></i><h3>Entrepôt</h3><p>🇨🇳 Chine</p></div>
+            <div class="entrepot-item"><i class="fas fa-warehouse"></i><h3>Entrepôt</h3><p>🇰🇷 Corée</p></div>
+        </div>
+    </section>
+
+    <!-- CATALOGUE PRODUITS -->
+    <section id="produits" class="products">
+        <h2 class="section-title">Notre Catalogue Général</h2>
+        
+        <!-- Barre de recherche -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Rechercher un produit (ex: iPhone, Voiture, Riz...)">
+        </div>
+
+        <!-- Filtres -->
+        <div class="filters" id="filterContainer"></div>
+
+        <!-- Tri -->
+        <div class="sort-bar">
+            <label><i class="fas fa-sort"></i> Trier par :
+                <select id="sortSelect">
+                    <option value="default">Par défaut</option>
+                    <option value="price-asc">Prix croissant</option>
+                    <option value="price-desc">Prix décroissant</option>
+                    <option value="name-asc">Nom (A-Z)</option>
+                    <option value="name-desc">Nom (Z-A)</option>
+                </select>
+            </label>
+        </div>
+
+        <!-- Grille de produits -->
+        <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- SECTION AVIS CLIENTS -->
+    <section id="avis" class="reviews">
+        <h2 class="section-title">Ce que disent nos clients</h2>
+        <p style="color: #ccc; margin-bottom: 20px;">Découvrez les retours d'expérience de nos clients à travers le monde.</p>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h4>DL IMPORT EXPORT</h4>
+                <p>Votre partenaire pour un commerce sans frontières depuis 2017.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Contactez-nous</h4>
+                <!-- <p><i class="fas fa-envelope"></i> contact@dlimporexport.com</p> -->
+                <p><i class="fas fa-phone"></i> +1 (450) 805-5725</p>
+            </div>
+            <div class="footer-col">
+                <h4>Suivez-nous</h4>
+                <div class="social-icons">
+                    <a href="https://wa.me/14508055725" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.facebook.com/share/1DRYVLGgPG/" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>
+                    <!-- <a href="https://m.me/votre-page" target="_blank" title="Messenger"><i class="fab fa-facebook-messenger"></i></a> -->
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2017 - 2024 DL IMPORT EXPORT. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- <a href="https://wa.me/14508055725" class="whatsapp-float" target="_blank" title="Contactez-nous sur WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a> -->
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-nav prev" onclick="lightboxNav(-1)"><i class="fas fa-chevron-left"></i></button>
+        <img class="lightbox-img" id="lightboxImg" src="" alt="">
+        <button class="lightbox-nav next" onclick="lightboxNav(1)"><i class="fas fa-chevron-right"></i></button>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // ==========================================
+        // 1. BASE DE DONNÉES DES PRODUITS
+        // ==========================================
+        const productsData = [
+            { 
+                category: "Véhicules", name: "𝐓𝐎𝐘𝐎𝐓𝐀 𝐈𝐙𝐎𝐀 𝟐𝟎𝟏𝟖 – 𝐎𝐜𝐜𝐚𝐬𝐢𝐨𝐧 𝐂𝐡𝐢𝐧𝐞 🇨🇳",
+                price: 4500, wholesale: 4200, 
+                badge: "urgent",
+                images: [
+                    "V1.jpeg", "V2.jpeg", "V3.jpeg", "V4.jpeg", "V5.jpeg",
+                    "V6.jpeg", "V7.jpeg", "V8.jpeg", "V9.jpeg", "V10.jpeg",
+                    "V11.jpeg", "V12.jpeg", "V13.jpeg", "V14.jpeg", "V15.jpeg"
+                ],
+                description: `💰 𝐏𝐫𝐢𝐱 𝐭𝐨𝐮𝐭 𝐜𝐨𝐦𝐩𝐫𝐢𝐬 (𝐝𝐞́𝐝𝐨𝐮𝐚𝐧𝐞𝐦𝐞𝐧𝐭 & 𝐥𝐨𝐠𝐢𝐬𝐭𝐢𝐪𝐮𝐞 𝐢𝐧𝐜𝐥𝐮𝐬) 🇬🇦🇨🇬 𝟐 𝟕𝟎𝟎 𝟎𝟎𝟎 𝐅𝐂𝐅𝐀 / 💵 𝟒 𝟓𝟎𝟎 $ / 🇬🇳 𝟑𝟗 𝟎𝟎𝟎 𝟎𝟎𝟎 𝐆𝐍𝐅
+
+❝ Le SUV compact Toyota — fiabilité légendaire, style urbain assumé. ❞
+
+🎯 Ne laissez pas quelqu'un d'autre prendre votre place. Il suffit de 𝟏𝟓𝟎 𝟎𝟎𝟎 𝐅𝐂𝐅𝐀 / 𝟐𝟓𝟎 $ / 𝟐 𝟏𝟓𝟎 𝟎𝟎𝟎 𝐆𝐍𝐅 pour bloquer ce véhicule aujourd'hui. Pendant que vous hésitez, quelqu'un d'autre peut réserver.
+
+⏳ Plus que 48h de disponibilité.
+
+📋 Fiche complète du véhicule :
+✔️ Année : 2018
+✔️ Kilométrage : 120 000 km
+✔️ Moteur : 2.00L · Essence ⛽
+✔️ Boîte : Automatique (CVT)
+✔️ Transmission : Traction avant (FWD)
+✔️ Couleur extérieure : Blanc ⚪
+✔️ Assemblé en Chine 🇨🇳
+✔️ Run & Drive ✅
+
+Ce que vous recevez dès le paiement :
+📄 Reçu · 🚢 Ordre de transit · 📦 N° conteneur · 🎥 Vidéo embarquement · 📋 Fiche de suivi
+🔁 Réservez → Expédition → Livraison en 30 à 45 jours
+
+✅ Déjà livré au Cameroun — Gabon — Sénégal
+⚠️ Vendu en l'état — avec garantie constructeur`
+            },
+            { 
+                category: "Véhicules", name: "Voiture Électrique", price: 25000, wholesale: 22000, 
+                badge: null,
+                images: [
+                    "https://images.unsplash.com/photo-1560958089-b8a1929cea89?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1593941707882-a5bba14938c7?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1571987502227-9231b837d92a?q=80&w=800&auto=format&fit=crop"
+                ],
+                description: "Voiture électrique haut de gamme avec autonomie étendue de 500 km. Batterie lithium-ion dernière génération, recharge rapide en 30 minutes. Intérieur cuir, écran tactile 15 pouces, conduite semi-autonome. Garantie constructeur 5 ans. Idéale pour particuliers et flottes d'entreprise."
+            },
+            { 
+                category: "Véhicules", name: "Mercedes-Benz A-Klasse", 
+                price: 3000, wholesale: 2700, 
+                badge: "new",
+                images: [
+                    "E1.jpeg", "E2.jpeg", "E3.jpeg", "E4.jpeg", "E5.jpeg",
+                    "E6.jpeg", "E7.jpeg", "E8.jpeg", "E9.jpeg", "E10.jpeg",
+                    "E11.jpeg", "E12.jpeg", "E13.jpeg", "E14.jpeg", "E15.jpeg", "E16.jpeg"   
+                ],
+                description: `Prix: 3.000€
+Mercedes-Benz A-Klasse
+A45/4Matic/381HK/Pano/Aero/AMG Performace/Facelift| Automatique | Essence | 381 ch.| 2016 |113.500 km| VIN:WDD1760521J420955
+———————————————
+✅VÉHICULE À IMPORTER DE L'ALLEMAGNE
+✅POSSIBILITÉ DE LIVRAISON À DOMICILE AVEC TOUTES DÉMARCHES ADMINISTRATIVES ( C'EST LE CLIENT QUI CHOISIT)
+✅GARANTIE EUROPÉENNE ( valable en France,Belgique et autres ).Nous nous chargeons de toutes les formalités pour l'importation et l'homologation du véhicule en France.
+———————————————————————
+✅Le marché allemand, regorge de bonnes affaires avec un parc automobile 3 fois plus grand, des prix 10% à 40% moins chèrs mais aussi des véhicules avec plus d'options et un meilleur suivis !
+Rien de plus simple :
+Vous recherchez une voiture spécifique? Nous nous chargeons de tout depuis la recherche du véhicule jusqu'à sa livraison à domicile partout en France !
+Vous pouvez également nous transmettre directement le lien de l'annonce du véhicule qui vous intéressent sur notre site ! 
+✅Acompte 30% à la commande et les 70% restants payables comptant à la livraison ou par facilité de payement sur une durée allant de 6 à 60 mois.
+Relevé d'information complet + kilométrage certifié sur chaque véhicule !`
+            },
+            { 
+                category: "Véhicules", name: "Moto Scooter", price: 1200, wholesale: 950, 
+                badge: null,
+                images: [
+                    "https://images.unsplash.com/photo-1558981403-c5f9899a28bc?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1571068316344-75bc76f77890?q=80&w=800&auto=format&fit=crop"
+                ],
+                description: "Scooter 125cc économique et fiable. Consommation réduite, parfait pour la ville. Coffre de rangement, démarrage électrique, freins ABS. Livré avec casque et top-case."
+            },
+            { 
+                category: "Véhicules", name: "PEUGEOT 408 2017", 
+                price: 4500, wholesale: 4200, 
+                badge: "promo",
+                images: [
+                    "D1.jpeg", "D2.jpeg", "D3.jpeg", "D4.jpeg", "D5.jpeg",
+                    "D6.jpeg", "D7.jpeg", "D8.jpeg", "D9.jpeg"
+                ],
+                description: `🟫 PEUGEOT 408 2017
+💰 Votre investissement :
+🇬🇦🇨🇬 2 300 000 FCFA · 💵 3 830 $ · 🇬🇳 33 000 000 GNF TTC — tout inclus.
+🔐 Bloquez-le dès aujourd'hui pour seulement :
+120 000 FCFA · 200 $ · 2 000 000 GNF
+
+📋 Ce que vous achetez :
+✔️ Peugeot 408 · Année 2017
+✔️ Kilométrage : 56 000 km
+✔️ Moteur : 1.60L · Essence ⛽
+✔️ Boîte : Manuelle automatisée
+✔️ Transmission : FWD
+✔️ Couleur : Marron Élégant 🟫
+✔️ Run & Drive ✅
+
+Nous recevons vos commandes  
+
+#peugeot #vehicules #import #export  #Export #Chine`
+            },
+            { 
+                category: "Véhicules", name: "Pneus et Jantes", price: 80, wholesale: 60, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1578844251758-2f71da64c96f?q=80&w=800&auto=format&fit=crop"],
+                description: "Lot de 4 pneus toutes saisons avec jantes en alliage. Résistance renforcée, adhérence optimale sur route sèche et mouillée. Disponibles en plusieurs dimensions."
+            },
+            { 
+                category: "Véhicules", name: "◾ 𝐓𝐎𝐘𝐎𝐓𝐀 𝐂𝐎𝐑𝐎𝐋𝐋𝐀 𝟐𝟎𝟐𝟐 – Occasion Chine 🇨🇳", 
+                price: 3000, wholesale: 2700, 
+                badge: "urgent",
+                images: [
+                    "VA2.jpeg", "VA3.jpeg", "VA1.jpeg", "VA4.jpeg", "VA5.jpeg",
+                    "VA6.jpeg", "VA7.jpeg", "VA8.jpeg", "VA9.jpeg"
+                ],
+                description: `🚨 𝐂'𝐄𝐒𝐓 𝐓𝐎𝐍 𝐉𝐎𝐔𝐑 𝐃𝐄 𝐂𝐇𝐀𝐍𝐂𝐄 - 𝐆𝐑𝐎𝐒𝐒𝐄 𝐎𝐏𝐏𝐎𝐑𝐓𝐔𝐍𝐈𝐓𝐄́ 𝐃𝐔 𝐉𝐎𝐔𝐑
+💰 Prix tout compris (dédouanement & logistique inclus) | 𝟏 𝟖𝟎𝟎 𝟎𝟎𝟎 𝐅𝐂𝐅𝐀 / 💵 𝟑 𝟎𝟎𝟎 $ / 𝟐𝟖 𝟎𝟎𝟎 𝟎𝟎𝟎 𝐆𝐍𝐅
+
+❝ Une Toyota 2022 à moins de 2 millions. Ce n'est pas une annonce. C'est une opportunité rare. ❞
+
+🎯 Premier arrivé premier servi, premier servis. 
+Il suffit de 𝟏𝟓𝟎 𝟎𝟎𝟎 𝐅𝐂𝐅𝐀 / 𝟐𝟓𝟎 $ / 𝟐 𝟏𝟓𝟎 𝟎𝟎𝟎 𝐆𝐍𝐅 pour bloquer ce véhicule aujourd'hui.
+
+⏳ 𝐏𝐫𝐢𝐱 𝐯𝐚𝐥𝐚𝐛𝐥𝐞 𝟐 𝐣𝐨𝐮𝐫𝐬.
+
+📋 Fiche complète du véhicule :
+✔️ Année : 2022 — quasiment neuf
+✔️ Kilométrage : 67 000 km
+✔️ Moteur : 1.50L · Essence ⛽
+✔️ Boîte : Automatique (CVT)
+✔️ Transmission : Traction avant (FWD)
+✔️ Couleur extérieure : Blanc ⚪
+✔️ Assemblé en Chine 🇨🇳
+✔️ Run & Drive ✅
+
+Ce que vous recevez dès le la réservation :
+📄 Reçu · 🚢 Ordre de transit · 📦 N° conteneur · 🎥 Vidéo embarquement · 📋 Fiche de suivi
+🔁 Réservez → Expédition → Livraison en 30 à 45 jours
+
+⚠️ Vendu en l'état — Avec garantie constructeur
+
+#toyota  #Corolla #Vehicules #automobile #Bonplan #Rav4 #ToyotaCorolla #Importation #Exportation #LogisticInternationale`
+            },
+            { 
+                category: "Électronique", name: "iPhone", price: 1100, wholesale: 980, 
+                badge: "stock",
+                images: [
+                    "P2.jpeg", "P3.jpeg", "P1.jpeg", "P4.jpeg", "P5.jpeg",
+                    "P6.jpeg", "P7.jpeg", "P8.jpeg", "P9.jpeg",
+                    "https://images.unsplash.com/photo-1695048133142-1a20484d2569?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1592750475338-74b7b21085ab?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?q=80&w=800&auto=format&fit=crop"
+                ],
+                description: `EXPEDITION: TURQUIE 🇹🇷 —> MONDE 🌍 ✈️
+
+🥑Stock avec accessoires et scellé dans le carton 📦 disponible
+🇺🇸Vos iPhones🇺🇸
+▫️iPhone Xr 64g  40000cfa /80$🇺🇸
+▫️iphone 11 64g 55000cfa/110$ 🇺🇸
+▫️iPhone 11pro 64g 65000cfa/ 130$ 🇺🇸
+▫️iPhone 11pro 256g 70000cfa/ 140$ 🇺🇸
+▫️iPhone 11pro 512g 72500cfa/145$ 🇺🇸
+▫️iPhone 11pro max 64g 75000 cfa / 150$ 🇺🇸
+▫️iPhone 11pro max 256g 80000cfa / 160$ 🇺🇸
+▫️iPhone 12mini 64g 50000cfa/ 100$ 🇺🇸
+▫️iPhone 12mini 128g 55000cfa/ 110$ 🇺🇸
+▫️iPhone 12mini 256g 60000cfa /120$ 🇺🇸
+▫️iPhone 12 64g 60000cfa /120$🇺🇸
+▫️iPhone 12pro 128g 80000cfa/160$ 🇺🇸
+▫️iPhone 12pro 256g 85000cfa/170$ 🇺🇸
+▫️iPhone 12pro 512g 90000cfa/180$ 🇺🇸
+▫️iPhone 12pro max 128g 90000 cfa/180$ 🇺🇸
+▫️iPhone 12pro max 256g 100000cfa/200$ 🇺🇸
+▫️iPhone 13mini 128g 75000cfa/150$ 🇺🇸
+▫️iPhone 13 128g 85000cfa/170$ 🇺🇸
+▫️iPhone 13 256g 94000cfa/198$ 🇺🇸
+▫️iPhone 13pro 128g 115000cfa/230$ 🇺🇸
+▫️iPhone 13pro 256g 125000cfa/250$ 🇺🇸
+▫️iPhone 13pro 512g 130000cfa/260$ 🇺🇸
+▫️iPhone 13 Pro Max 128g 130000cfa/260$ 🇺🇸
+▫️iPhone 13pro max 256g 140000cfa/280$ 🇺🇸
+▫️iPhone 13pro max 512g 145000cfa/290$ 🇺🇸
+▫️iPhone 14 128g 95000cfa/190$ 🇺🇸
+▫️iPhone 14 256g 105000cfa/210$ 🇺🇸
+▫️iPhone 14plus 128g 95000cfa/190$ 🇺🇸
+▫️iPhone 14plus 256g 110000cfa/220$ 🇺🇸
+▫️iPhone 14pro 128g 135000cfa/270$ 🇺🇸
+▫️iPhone 14pro 256g 155000cfa/310$ 🇺🇸
+▫️iPhone 14pro max 256g 165000/330$ 🇺🇸
+▫️iPhone 14pro max 512g 180000cfa/360$ 🇺🇸
+▫️iPhone 15 128g 145000cfa/290$ 🇺🇸
+▫️iPhone 15plus 128g 155000cfa/310$ 🇺🇸
+▫️iPhone 15pro 128g 180000cfa/360$ 🇺🇸
+▫️iPhone 15pro 256g 190000cfa/380$ 🇺🇸
+▫️iPhone 17pro max 512g 250000cfa/500$ 🇺🇸
+Sans oublier les prix unique et exceptionnel du
+ ♥️ iPhone 18pro max 1Tb 500.000f/1000$ payable en 3 tranches
+Nb :Ces téléphones proviennent des USA 🇺🇸 et d'Europe 🇪🇺, les batterie sont à 100%
+
+👏🏽 à partir de 1 pcs les prix sont juste incroyable
+
+🇺🇸 Fournit avec Facture et garantie`
+            },
+            { 
+                category: "Électronique", name: "Samsung Galaxy S24", price: 900, wholesale: 800, 
+                badge: null,
+                images: [
+                    "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1678911820864-e2c567c655d7?q=80&w=800&auto=format&fit=crop"
+                ],
+                description: "Samsung Galaxy S24 128 Go, écran AMOLED 120 Hz, processeur Snapdragon 8 Gen 3, caméra 50 MP. Intelligence artificielle intégrée pour photos et traductions en temps réel."
+            },
+            { 
+                category: "Électronique", name: "Iphone Duo", price: 900, wholesale: 800, 
+                badge: "promo",
+                images: ["Iphone duo.jpeg"],
+                description: "Pack de deux iPhone (modèles compatibles) à prix réduit. Idéal pour cadeaux ou usage professionnel. Accessoires inclus, garantie 12 mois."
+            },
+            { 
+                category: "Électronique", name: "GOOGLE PIXEL", price: 900, wholesale: 800, 
+                badge: "stock",
+                images: [
+                    "G1.jpeg", "G2.jpeg", "G3.jpeg", "G4.jpeg","G5.jpeg","G6.jpeg","G7.jpeg","G8.jpeg"
+                ],
+                description: `‎📱 🔥 SMARTPHONES c DISPONIBLES 🔥
+‎Qualité premium 🇺🇸 – Prix import 🇹🇷
+‎
+‎🔹 Pixel 3 XL (64 GB) — 25 000 FCFA / 50 $
+‎🔹 Pixel 3 XL (128 GB) — 30 000 FCFA / 60 $
+‎🔹 Pixel 4 XL (64 GB) — 35 000 FCFA / 70 $
+‎🔹 Pixel 5 (128 GB) — 36 000 FCFA / 72 $
+‎🔹 Pixel 6A (128 GB) — 38 000 FCFA / 74 $
+‎🔹 Pixel 6 (128 GB) — 40 000 FCFA / 80 $
+‎🔹 Pixel 6 Pro (128 GB) — 55 000 FCFA / 110 $
+‎🔹 Pixel 7 (128 GB) — 55 000 FCFA / 110 $
+‎🔹 Pixel 7A (128 GB) — 60 000 FCFA / 120 $
+‎🔹 Pixel 8 (128 GB) — 65 000 FCFA / 130 $
+‎🔹 Pixel 8 Pro (128 GB) — 70 000 FCFA / 140 $
+‎🔹 Pixel 9 Pro ( 128 GB) - 100.000 FCFA / 200$
+‎
+‎📦 Produits testés et fonctionnels ✅
+‎✈️ Livraison rapide 🇹🇷
+‎📲 Passez vos commandes dès maintenant!
+‎veuillez nous laisser un message en privé`
+            },
+            { 
+                category: "Électronique", name: "Smart TV", price: 450, wholesale: 380, 
+                badge: "promo",
+                images: [
+                    "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?q=80&w=800&auto=format&fit=crop",
+                    "S2.jpeg", "S3.jpeg", "S1.jpeg", "S4.jpeg", "S5.jpeg","S6.jpeg",
+                    "https://images.unsplash.com/photo-1461151304267-38535e780c79?q=80&w=800&auto=format&fit=crop"
+                ],
+                description: `‎🗒️DETAILS SUR L'ARTICLE
+
+📺 TARIFS ÉCRANS PLATS NUMÉRIQUES – Fournisseur Turquie Transit🇹🇷🇨🇳🇦🇪🇭🇲🔥
+‎Prix en gros
+‎
+‎📌 SMART TV & TV LED – Toutes Marques
+‎
+
+‎🟦 43 pouces (Smart UHD) → 50.000 FCFA (≈ 83 $)
+‎🟦 50 pouces (Smart 4K) → 65.000 FCFA (≈ 108 $)
+‎🟦 55 pouces (Smart 4K UHD) → 75.000 FCFA (≈ 125 $)
+‎🟦 58 pouces (Smart 4K) → 85.000 FCFA (≈ 142 $)
+‎🟦 60 pouces (Smart 4K Ultra) → 95.000 FCFA (≈ 158 $)
+‎🟦 65 pouces (Smart 4K) → 110.000 FCFA (≈ 183 $)
+‎🟦 70 pouces (Smart 4K QLED) → 135.000 FCFA (≈ 225 $)
+‎🟦 75 pouces (Smart 4K QLED) → 150.000 FCFA (≈ 250 $)
+‎🟦 85 pouces (Smart 4K UHD MAX) → 210.000 FCFA (≈ 350 $)
+‎
+‎📌 MARQUES DISPONIBLES
+‎✔️ Samsung
+‎✔️ LG
+‎✔️ Hisense
+‎✔️ TCL
+‎✔️ Sony
+‎✔️ Beko
+‎✔️ Philips
+‎✔️ Xiaomi
+‎✔️ Skyworth
+‎✔️ Vestel
+‎✔️ Konka…
+‎
+‎📌 ÉCRANS SPÉCIAUX / NOUVELLE GÉNÉRATION
+‎
+‎🟣 TV Courbe 55″ (Curved UHD) → 90.000 FCFA (≈ 150 $)
+‎🟣 TV Courbe 65″ (Curved UHD 4K) → 120.000 FCFA (≈ 200 $)
+‎🟣 Écran Android Box intégré → +10.000 FCFA (≈ +17 $)
+‎
+‎COMMANDE MAINTENANT !!!`
+            },
+            { 
+                category: "Électronique", name: "PlayStation 5", price: 500, wholesale: 450, 
+                badge: null,
+                images: [
+                    "https://images.unsplash.com/photo-1606813907291-d86efa9b94db?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1607853202273-797f1c22a38e?q=80&w=800&auto=format&fit=crop"
+                ],
+                description: "Console PlayStation 5 édition standard avec lecteur Blu-ray. SSD ultra rapide 825 Go, manette DualSense, 4K 120 fps. Livrée avec un jeu offert."
+            },
+            { 
+                category: "Informatique", name: "MacBook Pro M3", price: 1800, wholesale: 1600, 
+                badge: "new",
+                images: [
+                    "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?q=80&w=800&auto=format&fit=crop"
+                ],
+                description: "MacBook Pro 14 pouces avec puce M3, 16 Go RAM, SSD 512 Go. Écran Liquid Retina XDR, autonomie 18h. Parfait pour créatifs et développeurs."
+            },
+            { 
+                category: "Véhicules", name: "◾ 𝐓𝐎𝐘𝐎𝐓𝐀 𝐂𝐎𝐑𝐎𝐋𝐋𝐀 𝟐𝟎𝟏𝟗 – Occasion Chine 🇨🇳", 
+                price: 3000, wholesale: 2700, 
+                badge: "urgent",
+                images: [
+                    "VB2.jpeg", "VB3.jpeg", "VB1.jpeg", "VB4.jpeg", "VB5.jpeg",
+                    "VB6.jpeg", "VB7.jpeg", "VB8.jpeg"
+                ],
+                description: `🚨 𝐏𝐥𝐮𝐬 𝐪𝐮𝐞 𝟐 𝐣𝐨𝐮𝐫𝐬 𝐩𝐨𝐮𝐫 𝐬𝐞́𝐜𝐮𝐫𝐢𝐬𝐞𝐫 𝐜𝐞 𝐯𝐞́𝐡𝐢𝐜𝐮𝐥𝐞
+
+◾ 𝐓𝐎𝐘𝐎𝐓𝐀 𝐂𝐎𝐑𝐎𝐋𝐋𝐀 𝟐𝟎𝟏𝟗  – Occasion Chine 🇨🇳 | Expédition par Fret Maritime | 30 jours
+
+💰 Prix tout compris (dédouanement inclus)
+1 800 000 FCFA / 3 000 $ / 25 800 000 GNF
+🔐 Réservation : 120 000 FCFA / 225 $ / 1 900 000 GNF
+
+🛡️ Si le véhicule ne correspond pas à la description à vos attentes, votre acompte lié à la commande est intégralement remboursé. Sans condition
+
+📍 Kilométrage : 75 000 km
+📍 Carburant : Essence ⛽
+📍 Moteur : 1.60L
+📍 Boîte : Automatique (CVT)
+📍 Transmission : Traction avant (FWD)
+📍 Couleur : Gris Argenté
+
+✅ GARANTIE 18 MOIS
+✅ Jamais accidenté
+✅ Contrôle effectué avant expédition
+
+⚠️ Clôture de l'enchère dans 2 jours — passé ce délai, ce véhicule ne sera plus disponible.`
+            },
+            { 
+                category: "Informatique", name: "Ordinateur Gaming", price: 1200, wholesale: 1050, 
+                badge: null,
+                images: [
+                    "https://images.unsplash.com/photo-1587831990711-23ca6441447b?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1593640408182-31c70c8268f5?q=80&w=800&auto=format&fit=crop"
+                ],
+                description: "PC gaming puissant : RTX 4060, Ryzen 7, 16 Go RAM DDR5, SSD 1 To. Boîtier RGB, refroidissement liquide. Prêt pour les jeux AAA et le streaming."
+            },
+            { 
+                category: "Informatique", name: "Clavier Mécanique", price: 45, wholesale: 30, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1595225476474-87563907a212?q=80&w=800&auto=format&fit=crop"],
+                description: "Clavier mécanique RGB avec switches rouges, rétroéclairage personnalisable, structure aluminium. Confort de frappe optimal pour gamers et pros."
+            },
+            { 
+                category: "Mode", name: "Robe de Soirée Femme", price: 60, wholesale: 40, 
+                badge: "stock",
+                images: [
+                    "M1.jpeg", "M2.jpeg", "M3.jpeg", "M4.jpeg", "M5.jpeg"
+                ],
+                description: `🚨 SPÉCIALE PROMOTION – ABAYA EN GROS ! 😍🎉
+💥 Les meilleurs taux promotionnels du moment !
+👉 100 pièces ➜ 50.000 FCFA / 100$
+👉 200 pièces ➜ 100.000 FCFA / 200$
+👉 400 pièces ➜ 175.000 FCFA / 350$
+👉 600 pièces ➜ 250.000 FCFA / 500$
+
+ NB : Toutes les couleurs et les tailles sont disponibles 🚀❤️
+
+🔥 Stock limité – Premier arrivé, premier servi !
+📦 Commandes uniquement en privé`
+            },
+            { 
+                category: "Mode", name: "Costume Homme", price: 120, wholesale: 90, 
+                badge: null,
+                images: [
+                    "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop"
+                ],
+                description: "Costume homme 2 pièces, laine mélangée, coupe slim. Veste et pantalon assortis. Idéal pour cérémonies et milieu professionnel."
+            },
+            { 
+                category: "Mode", name: "VÊTEMENTS FEMME – GROS & DÉTAIL 👗", price: 60, wholesale: 40, 
+                badge: "promo",
+                images: [
+                    "C1.jpeg", "C2.jpeg", "C3.jpeg", "C4.jpeg", "C5.jpeg", "C6.jpeg", "C7.jpeg"
+                ],
+                description: `ARRIVAGE DE VÊTEMENTS FEMME – GROS & DÉTAIL 👗
+
+Découvrez notre nouvelle collection de vêtements pour femme avec des modèles modernes, élégants et tendance.
+
+✨ Robes • Ensembles • Tops • Jupes • 
+
+💲 Prix : seulement 6 $ l'unité (environ 3 000 FCFA).
+
+📦 Commande minimum : 20 pièces.
+
+✅ Idéal pour les revendeurs, les boutiques et les commerçants souhaitant proposer des articles de qualité à des prix très compétitifs.`
+            },
+            { 
+                category: "Mode", name: "Baskets Femme", price: 70, wholesale: 50, 
+                badge: null,
+                images: [
+                    "https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?q=80&w=800&auto=format&fit=crop"
+                ],
+                description: "Baskets tendance pour femme, semelle confortable, design moderne. Disponibles du 36 au 42. Parfaites pour un usage quotidien ou sportif."
+            },
+            { 
+                category: "Véhicules", name: "◾ HYUNDAI SONATA 2012 – Occasion Dubaï 🇦🇪 🚘", 
+                price: 3000, wholesale: 2700, 
+                badge: "new",
+                images: [
+                    "H1.jpeg", "H3.jpeg", "H2.jpeg", "H4.jpeg", "H5.jpeg",
+                    "H6.jpeg"
+                ],
+                description: `🚨🔥 HYUNDAI SONATA 2012 — ÉLÉGANCE, CONFORT & FIABILITÉ 🔥🚗
+◾ HYUNDAI SONATA 2012 – Occasion Dubaï 🇦🇪 🚘
+✅ Garantie 18 mois ✅ Jamais accidenté ✅ Toit panoramique ✅ Sellerie cuir premium ✅ Caméra de recul ✅ Très bon état général
+💰 Prix avec transport :
+* 1 800 000 FCFA | 3 129 $ | 28 080 000 GNF
+🔒 Avance :
+* 400 000 FCFA | 696 $ | 6 240 000 GNF
+💳 Reste à la livraison 🚚
+📦 Livraison sous 30 à 35 jours partout en Afrique 🌍
+📍 Année : 2012 📏 Kilométrage : 149 000 km ⛽ Carburant : Essence 2.4L GDI ⚙️ Boîte : Automatique
+📞 Envoyez-nous un message privé pour réserver votre véhicule.`
+            },
+            { 
+                category: "Mode", name: "Sac à Main Cuir", price: 85, wholesale: 65, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1584916201218-f4242ceb4809?q=80&w=800&auto=format&fit=crop"],
+                description: "Sac à main en cuir véritable, finitions soignées, bandoulière amovible. Plusieurs compartiments intérieurs. Élégant et durable."
+            },
+            { 
+                category: "Mode", name: "Vêtements Bébé (Lot)", price: 25, wholesale: 15, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1522770179533-24471fcdba45?q=80&w=800&auto=format&fit=crop"],
+                description: "Lot de 10 pièces de vêtements pour bébé (0-24 mois). Coton doux, couleurs variées, coutures renforcées. Idéal pour revendeurs."
+            },
+            { 
+                category: "Véhicules", name: "◾ 𝐓𝐎𝐘𝐎𝐓𝐀 𝐕𝐈𝐎𝐒 𝟐𝟎𝟏𝟕 – Occasion Chine 🇨🇳", 
+                price: 2830, wholesale: 2500, 
+                badge: "promo",
+                images: [
+                    "R1.jpeg", "R3.jpeg", "R2.jpeg", "R4.jpeg", "R5.jpeg",
+                    "R6.jpeg"
+                ],
+                description: `🔴⚪ 𝐓𝐎𝐘𝐎𝐓𝐀 𝐕𝐈𝐎𝐒 𝟐𝟎𝟏𝟕 🇨🇳🇨🇳
+📍 Chine → Votre pays · 𝐋𝐢𝐯𝐫𝐚𝐢𝐬𝐨𝐧 𝟑𝟎 𝐣𝐨𝐮𝐫𝐬
+💵 𝟏 𝟕𝟎𝟎 𝟎𝟎𝟎 𝐅𝐂𝐅𝐀 · 𝟐 𝟖𝟑𝟎 $ ·  𝟐𝟓 𝟎𝟎𝟎 𝟎𝟎𝟎 𝐆𝐍𝐅
+(Tout inclus — dédouanement, transport, livraison)
+🔐 Précommande :  𝟏𝟑𝟎 𝟎𝟎𝟎 𝐅𝐂𝐅𝐀 / 𝟐𝟑𝟎 $ / 𝟐 𝟎𝟎𝟎 𝟎𝟎𝟎 𝐆𝐍𝐅
+
+Ce que vous commandez vraiment :
+𝐔𝐧𝐞 𝐓𝐨𝐲𝐨𝐭𝐚 𝐟𝐢𝐚𝐛𝐥𝐞 𝐞𝐭 𝐞́𝐜𝐨𝐧𝐨𝐦𝐢𝐪𝐮𝐞, 𝐝𝐢𝐬𝐩𝐨𝐧𝐢𝐛𝐥𝐞 𝐞𝐧 𝐑𝐨𝐮𝐠𝐞 𝐨𝐮 𝐁𝐥𝐚𝐧𝐜 — 𝐚̀ 𝐮𝐧 𝐩𝐫𝐢𝐱 𝐢𝐦𝐛𝐚𝐭𝐭𝐚𝐛𝐥𝐞.
+
+📌 Moteur : 1.50L Essence · Boîte : Automatique (CVT)
+📌 KM : 91 000 · Couleur : Rouge 🔴 ou Blanc ⚪ au choix
+📌 Traction : FWD · Garantie : 18 mois ✅
+
+Après votre réservation :
+✅ 𝐑𝐞𝐜̧𝐮 𝐨𝐟𝐟𝐢𝐜𝐢𝐞𝐥
+✅ 𝐕𝐢𝐝𝐞́𝐨 𝐝'𝐞𝐦𝐛𝐚𝐫𝐪𝐮𝐞𝐦𝐞𝐧𝐭
+✅ 𝐍𝐮𝐦𝐞́𝐫𝐨 𝐝𝐞 𝐜𝐨𝐧𝐭𝐞𝐧𝐞𝐮𝐫 𝐞𝐭 𝐧𝐮𝐦𝐞́𝐫𝐨 𝐝𝐞 𝐬𝐮𝐢𝐯𝐢 
+✅ 𝐒𝐮𝐢𝐯𝐢 𝐜𝐨𝐦𝐩𝐥𝐞𝐭 𝐣𝐮𝐬𝐪𝐮'𝐚̀ 𝐥𝐚 𝐥𝐢𝐯𝐫𝐚𝐢𝐬𝐨𝐧
+
+⏳ Ce prix n'est disponible que 48h — Après ça, ce prix disparaît.
+💬 Commander — on vous répond dans la minute :`
+            },
+            { 
+                category: "Beauté", name: "Parfum Homme Luxe", price: 80, wholesale: 60, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=800&auto=format&fit=crop"],
+                description: "Parfum homme 100 ml, fragrance boisée et épicée, tenue longue durée. Packaging élégant, parfait pour cadeau. Authenticité garantie."
+            },
+            { 
+                category: "Beauté", name: "PERRUQUES", price: 20, wholesale: 10, 
+                badge: "promo",
+                images: [
+                    "B2.jpeg", "B3.jpeg", "B1.jpeg", "B4.jpeg", "B5.jpeg",
+                    "B6.jpeg", "B7.jpeg", "B8.jpeg", "B9.jpeg", "B10.jpeg", "B11.jpeg", "B12.jpeg"
+                ],
+                description: `🚨 SPÉCIAL SOLDE PERRUQUES 💥
+
+👑 Offre exceptionnelle :
+✔️ 85 perruques  à 350.000 FCFA / 700$
+
+✨ Option demi-lot :
+✔️ 45 perruques à 175.000 FCFA / 350$
+
+💰 Vente au détail :
+✔️ 1 perruque = 10000fcfa/20$ minimum 15 pièces 🔥 
+
+🌈 Toutes les couleurs et styles disponibles – qualité supérieure garantie !
+
+📦 Stock limité, premier arrivé premier servi !`
+            },
+            { 
+                category: "Beauté", name: "Kit Maquillage Pro", price: 50, wholesale: 35, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop"],
+                description: "Kit maquillage professionnel complet : palette 40 couleurs, fond de teint, mascara, rouges à lèvres, pinceaux. Tous types de peau."
+            },
+            { 
+                category: "Beauté", name: "Perruque Naturelle", price: 150, wholesale: 110, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?q=80&w=800&auto=format&fit=crop"],
+                description: "Perruque 100% cheveux naturels, lace frontale, plusieurs longueurs disponibles. Facile à coiffer et à entretenir. Qualité premium."
+            },
+            { 
+                category: "Maison", name: "Canapé 3 Places", price: 400, wholesale: 320, 
+                badge: null,
+                images: [
+                    "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=800&auto=format&fit=crop",
+                    "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=800&auto=format&fit=crop"
+                ],
+                description: "Canapé 3 places en tissu premium, structure bois massif, coussins déhoussables. Design moderne, plusieurs coloris disponibles. Livraison sécurisée."
+            },
+            { 
+                category: "Maison", name: "Tapis Salon", price: 80, wholesale: 55, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1600166898405-da9535204843?q=80&w=800&auto=format&fit=crop"],
+                description: "Tapis de salon 200x300 cm, fibres anti-taches, design contemporain. Facile à nettoyer, idéal pour salon et salle à manger."
+            },
+            { 
+                category: "Maison", name: "Lustre Moderne", price: 120, wholesale: 90, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1540932239986-30128078f3c5?q=80&w=800&auto=format&fit=crop"],
+                description: "Lustre moderne à LED, intensité réglable, design géométrique. Installation facile, éclairage chaleureux et économique."
+            },
+            { 
+                category: "Électroménager", name: "Réfrigérateur Double Porte", price: 600, wholesale: 500, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?q=80&w=800&auto=format&fit=crop"],
+                description: "Réfrigérateur double porte 500L, classe énergétique A+, no frost, distributeur d'eau. Silencieux et spacieux, idéal pour grandes familles."
+            },
+            { 
+                category: "Électroménager", name: "Machine à Laver", price: 350, wholesale: 280, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?q=80&w=800&auto=format&fit=crop"],
+                description: "Machine à laver 8 kg, 15 programmes, essorage 1400 tr/min. Technologie vapeur pour linge doux. Faible consommation d'eau et d'énergie."
+            },
+            { 
+                category: "Électroménager", name: "Climatiseur Split", price: 400, wholesale: 330, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=800&auto=format&fit=crop"],
+                description: "Climatiseur split 12000 BTU, mode chaud/froid, télécommande, minuterie. Silencieux et économe en énergie. Installation rapide."
+            },
+            { 
+                category: "Alimentation", name: "Sac de Riz 25kg", price: 25, wholesale: 18, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=800&auto=format&fit=crop"],
+                description: "Riz long grain de qualité supérieure, sac de 25 kg. Parfait pour restaurants et grandes familles. Emballage hermétique."
+            },
+            { 
+                category: "Alimentation", name: "Huile Végétale 5L", price: 12, wholesale: 8, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=800&auto=format&fit=crop"],
+                description: "Huile végétale raffinée 5 litres, riche en vitamine E. Idéale pour la cuisine et la friture. Prix de gros disponible."
+            },
+            { 
+                category: "Alimentation", name: "Café en Grains 1kg", price: 15, wholesale: 10, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1559525839-b184a4d698c7?q=80&w=800&auto=format&fit=crop"],
+                description: "Café en grains 100% arabica, torréfaction moyenne, arômes intenses. Conditionnement sous vide pour une fraîcheur optimale."
+            },
+            { 
+                category: "Agriculture", name: "Pompe à Eau", price: 150, wholesale: 120, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1581092160562-40aa08e78837?q=80&w=800&auto=format&fit=crop"],
+                description: "Pompe à eau électrique 1,5 kW, débit 3000 L/h. Corps en fonte, protection thermique. Parfaite pour irrigation et usage domestique."
+            },
+            { 
+                category: "Construction", name: "Sac de Ciment 50kg", price: 8, wholesale: 5, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1518709268805-4e9042af9f23?q=80&w=800&auto=format&fit=crop"],
+                description: "Ciment Portland CEM II 42,5, sac de 50 kg. Haute résistance, prise rapide. Conforme aux normes internationales."
+            },
+            { 
+                category: "Construction", name: "Carrelage (m²)", price: 15, wholesale: 10, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800&auto=format&fit=crop"],
+                description: "Carrelage céramique 60x60 cm, aspect marbre, antidérapant. Prix au mètre carré, disponible en plusieurs coloris. Idéal pour sols et murs."
+            },
+            { 
+                category: "Mode", name: "VÊTEMENTS – GROS & DÉTAIL 👗", price: 60, wholesale: 40, 
+                badge: "new",
+                images: [
+                    "F1.jpeg", "F2.jpeg", "F3.jpeg", "F4.jpeg", "F5.jpeg",
+                    "F6.jpeg", "F7.jpeg", "F8.jpeg", "F9.jpeg", "F10.jpeg",
+                    "F11.jpeg", "F12.jpeg", "F13.jpeg", "F14.jpeg", "F15.jpeg", "F16.jpeg" 
+                ],
+                description: `🚨 ARRIVAGE EXCLUSIF & SUR COMMANDE ! 🚨
+Envie de tenues uniques, tendance et de super qualité ? On s'occupe de tout pour vous ! 👗✨
+Du style décontracté au look chic pour le bureau, découvrez notre sélection importée spécialement pour vous au meilleur prix.
+🔥 Pourquoi commander chez nous ?
+* Qualité garantie : Des modèles conformes aux photos.
+* Prix imbattables : Le meilleur rapport qualité/prix.
+* Service fiable : Un suivi clair de votre commande.👜
+
+⏳ Attention ! Les sessions de commande se ferment très vite, ne ratez pas votre coup de cœur.
+🛒 Comment commander ?
+
+
+
+Envoyez-nous la photo de l'article avec votre taille en Message Privé (MP).📲
+#VenteEnLigne #Importation #ModeFemme #ShoppingEnLigne`
+            },
+            { 
+                category: "Construction", name: "Perceuse Visseuse", price: 60, wholesale: 45, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1504148455328-c376907d081c?q=80&w=800&auto=format&fit=crop"],
+                description: "Perceuse visseuse sans fil 18V, 2 batteries lithium-ion, mandrin 13 mm. Livrée en coffret avec accessoires. Garantie 2 ans."
+            },
+            { 
+                category: "Sport", name: "Tapis de Course", price: 500, wholesale: 400, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1591291621164-2c6367723315?q=80&w=800&auto=format&fit=crop"],
+                description: "Tapis de course pliable, moteur 2,5 CV, vitesse jusqu'à 14 km/h. Écran LCD, 12 programmes. Roues de transport, parfait pour la maison."
+            },
+            { 
+                category: "Sport", name: "Haltères (Paire 20kg)", price: 60, wholesale: 45, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?q=80&w=800&auto=format&fit=crop"],
+                description: "Paire d'haltères réglables 2x10 kg, barres chromées, disques en fonte gainés. Idéal pour musculation à domicile."
+            },
+            { 
+                category: "Sport", name: "Maillot de Football", price: 30, wholesale: 20, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1518091043644-c1d4457512c6?q=80&w=800&auto=format&fit=crop"],
+                description: "Maillot de football respirant, tissu technique Dry-Fit. Disponible en plusieurs tailles et équipes. Personnalisation possible en gros."
+            },
+            { 
+                category: "Bébé", name: "Poussette 3 en 1", price: 150, wholesale: 120, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1591088398332-8a7791972843?q=80&w=800&auto=format&fit=crop"],
+                description: "Poussette 3 en 1 : nacelle, siège auto et poussette. Pliable, légère, avec ombrelle et panier. Confort et sécurité pour bébé."
+            },
+            { 
+                category: "Bébé", name: "Lit Bébé en Bois", price: 100, wholesale: 80, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1519643381401-22c77e60520e?q=80&w=800&auto=format&fit=crop"],
+                description: "Lit bébé en bois massif, sommier réglable en 3 hauteurs. Barreaux sécurisés, finition non toxique. Matelas inclus."
+            },
+            { 
+                category: "Bébé", name: "Couches (Carton)", price: 35, wholesale: 25, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1555252333-9f8e92e65df9?q=80&w=800&auto=format&fit=crop"],
+                description: "Carton de couches jetables taille 3 (4-9 kg), 100 unités. Hypoallergéniques, absorption renforcée. Prix dégressifs en gros."
+            },
+            { 
+                category: "Santé & Hygiène", name: "Trousse de Premiers Secours", price: 20, wholesale: 14, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1603398938378-e54eab446dde?q=80&w=800&auto=format&fit=crop"],
+                description: "Trousse de premiers secours complète : pansements, compresses, désinfectant, ciseaux, gants. Idéale pour maison, voiture et entreprise."
+            },
+            { 
+                category: "Santé & Hygiène", name: "Tensiomètre Électronique", price: 40, wholesale: 30, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=800&auto=format&fit=crop"],
+                description: "Tensiomètre électronique bras, mémoire 60 mesures, détection d'arythmie. Écran large, facile à utiliser. Garantie 2 ans."
+            },
+            { 
+                category: "Animaux", name: "Croquettes Chien 15kg", price: 45, wholesale: 35, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1589924691995-400dc9ecc119?q=80&w=800&auto=format&fit=crop"],
+                description: "Croquettes pour chien adulte, 15 kg, riche en protéines et vitamines. Saveur bœuf et légumes. Emballage refermable."
+            },
+            { 
+                category: "Animaux", name: "Cage pour Chat", price: 70, wholesale: 50, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1545249390-6bdfa286032f?q=80&w=800&auto=format&fit=crop"],
+                description: "Cage pour chat en métal, 2 étages, avec litière et griffoir. Montage facile, parfait pour intérieur ou extérieur."
+            },
+            { 
+                category: "Industrie", name: "Équipement Boulangerie", price: 1500, wholesale: 1300, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=800&auto=format&fit=crop"],
+                description: "Ensemble d'équipement pour boulangerie : pétrin, four à pain, diviseuse. Capacité moyenne, idéal pour boulangeries artisanales."
+            },
+            { 
+                category: "Éducation", name: "Lot de 50 Cahiers", price: 25, wholesale: 18, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1531346878377-a5be20888e57?q=80&w=800&auto=format&fit=crop"],
+                description: "Lot de 50 cahiers 96 pages, grands carreaux, couverture souple. Parfait pour écoles et fournitures scolaires en gros."
+            },
+            { 
+                category: "Éducation", name: "Calculatrice Scientifique", price: 15, wholesale: 10, 
+                badge: null,
+                images: ["https://images.unsplash.com/photo-1594980596870-8aa52a78d8cd?q=80&w=800&auto=format&fit=crop"],
+                description: "Calculatrice scientifique 240 fonctions, écran 2 lignes, idéale pour lycéens et étudiants. Pile incluse."
+            }
+        ];
+
+        // ==========================================
+        // 2. BASE DE DONNÉES DES AVIS CLIENTS
+        // ==========================================
+        const reviewsData = [
+            { name: "Jean-Marc D.", location: "🇫🇷 France", rating: 5, text: "J'ai commandé un lot de 50 smartphones pour ma boutique. La livraison a été rapide et les produits sont conformes. Le service client sur WhatsApp est très réactif !", date: "12 Oct 2024" },
+            { name: "Amina B.", location: "🇨🇲 Cameroun", rating: 5, text: "Très satisfaite de ma commande de vêtements pour enfants. Les prix de gros sont imbattables et la qualité est au rendez-vous. Je recommande DL IMPORT EXPORT.", date: "05 Oct 2024" },
+            { name: "David K.", location: "🇺🇸 États-Unis", rating: 4, text: "Bonne expérience globale. L'expédition depuis la Turquie a pris un peu de temps, mais le suivi était excellent. Les meubles sont de très bonne qualité.", date: "28 Sep 2024" },
+            { name: "Sarah L.", location: "🇨🇦 Canada", rating: 5, text: "J'achète mes cosmétiques et parfums chez eux depuis 2 ans. C'est toujours un plaisir. Les prix en dollars sont très clairs et la livraison est sécurisée.", date: "15 Sep 2024" },
+            { name: "Ibrahim S.", location: "🇸🇳 Sénégal", rating: 5, text: "J'ai importé un conteneur de matériaux de construction (ciment, carrelage). Tout est arrivé à bon port. Équipe très professionnelle et digne de confiance.", date: "02 Sep 2024" },
+            { name: "Chantal M.", location: "🇨🇮 Côte d'Ivoire", rating: 4, text: "Les perruques et extensions capillaires sont magnifiques. J'ai commandé en gros pour mon salon de coiffure. Merci pour les conseils avisés.", date: "20 Août 2024" },
+            { name: "Thomas R.", location: "🇧🇪 Belgique", rating: 5, text: "Achat d'un MacBook Pro et d'un iPhone. Produits neufs, scellés, avec facture. Le lien WhatsApp direct pour commander est vraiment pratique.", date: "11 Août 2024" },
+            { name: "Michael T.", location: "🇬🇧 Royaume-Uni", rating: 4, text: "Très bons prix sur l'électroménager. J'ai équipé mon airbnb avec leurs réfrigérateurs et machines à laver. Petit bémol sur les délais de douane, mais rien d'alarmant.", date: "14 Juil 2024" },
+            { name: "Awa N.", location: "🇬🇦 Gabon", rating: 5, text: "Les vêtements traditionnels africains sont superbes. J'ai commandé une grosse quantité pour une cérémonie. Tout le monde a adoré. Merci DL !", date: "03 Juil 2024" },
+            { name: "Pierre G.", location: "🇭🇹 Haïti", rating: 5, text: "Des années que je cherche un fournisseur fiable pour l'électronique. Je l'ai trouvé. Le fait qu'ils aient des entrepôts en Chine et en Corée est un gros plus.", date: "22 Juin 2024" },
+            { name: "Nadia H.", location: "🇲🇦 Maroc", rating: 4, text: "J'ai acheté des jeux pour enfants et des peluches. Très bonne qualité. Le service client a répondu à toutes mes questions avant l'achat via Messenger.", date: "10 Juin 2024" },
+            { name: "Olivier P.", location: "🇨🇭 Suisse", rating: 5, text: "Importation de pièces automobiles. Prix unitaires et de gros très compétitifs. La logistique depuis la Turquie est bien huilée. Je recommande vivement.", date: "25 Mai 2024" },
+            { name: "Grace K.", location: "🇨🇩 RD Congo", rating: 5, text: "Une entreprise sérieuse depuis 2017. J'ai commandé des fournitures scolaires en grande quantité pour mon école. Livraison respectée et facture en USD claire.", date: "12 Mai 2024" },
+            { name: "Lucas M.", location: "🇧🇷 Brésil", rating: 4, text: "Bonne communication et produits conformes. J'ai pris des panneaux solaires en gros pour mon entreprise. Le paiement et l'expédition se sont bien déroulés.", date: "30 Avril 2024" }
+        ];
+
+        // NUMÉRO WHATSAPP OFFICIEL
+        const whatsappNumber = "14508055725"; 
+
+        // ==========================================
+        // 3. LOGIQUE D'AFFICHAGE DES PRODUITS
+        // ==========================================
+        
+        const productGrid = document.getElementById('productGrid');
+        const filterContainer = document.getElementById('filterContainer');
+        const searchInput = document.getElementById('searchInput');
+        const sortSelect = document.getElementById('sortSelect');
+
+        // Icônes par catégorie
+        const categoryIcons = {
+            "Tous": "fa-th",
+            "Véhicules": "fa-car",
+            "Électronique": "fa-mobile-screen",
+            "Informatique": "fa-laptop",
+            "Mode": "fa-shirt",
+            "Beauté": "fa-spray-can-sparkles",
+            "Maison": "fa-house",
+            "Électroménager": "fa-blender",
+            "Alimentation": "fa-utensils",
+            "Agriculture": "fa-seedling",
+            "Construction": "fa-hammer",
+            "Sport": "fa-dumbbell",
+            "Bébé": "fa-baby",
+            "Santé & Hygiène": "fa-heart-pulse",
+            "Animaux": "fa-paw",
+            "Industrie": "fa-industry",
+            "Éducation": "fa-graduation-cap"
+        };
+
+        // Extraire les catégories uniques
+        const categories = ["Tous", ...new Set(productsData.map(p => p.category))];
+
+        // Générer les boutons de filtres
+        categories.forEach(cat => {
+            const btn = document.createElement('button');
+            btn.className = `filter-btn ${cat === 'Tous' ? 'active' : ''}`;
+            const icon = categoryIcons[cat] || "fa-tag";
+            btn.innerHTML = `<i class="fas ${icon}"></i> ${cat}`;
+            btn.dataset.filter = cat;
+            filterContainer.appendChild(btn);
+        });
+
+        // ==========================================
+        // LIGHTBOX GLOBAL
+        // ==========================================
+        let lightboxImages = [];
+        let lightboxIndex = 0;
+
+        window.openLightbox = function(images, index) {
+            lightboxImages = images;
+            lightboxIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const img = document.getElementById('lightboxImg');
+            const counter = document.getElementById('lightboxCounter');
+            
+            img.src = images[index];
+            counter.textContent = `${index + 1} / ${images.length}`;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+
+        window.closeLightbox = function() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        };
+
+        window.lightboxNav = function(dir) {
+            lightboxIndex = (lightboxIndex + dir + lightboxImages.length) % lightboxImages.length;
+            document.getElementById('lightboxImg').src = lightboxImages[lightboxIndex];
+            document.getElementById('lightboxCounter').textContent = `${lightboxIndex + 1} / ${lightboxImages.length}`;
+        };
+
+        // Fermer avec Echap + navigation clavier
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') lightboxNav(-1);
+            if (e.key === 'ArrowRight') lightboxNav(1);
+        });
+
+        // ==========================================
+        // FONCTION CARROUSEL
+        // ==========================================
+        function createCarousel(images, productName) {
+            const wrapper = document.createElement('div');
+            wrapper.className = 'carousel-wrapper';
+
+            const carousel = document.createElement('div');
+            carousel.className = 'carousel';
+
+            const track = document.createElement('div');
+            track.className = 'carousel-track';
+
+            // Si aucune image, placeholder
+            if (!images || images.length === 0) {
+                const slide = document.createElement('div');
+                slide.className = 'carousel-slide';
+                slide.innerHTML = `<i class="fas fa-box-open placeholder-icon"></i>`;
+                track.appendChild(slide);
+            } else {
+                images.forEach((imgSrc, idx) => {
+                    const slide = document.createElement('div');
+                    slide.className = 'carousel-slide';
+                    const img = document.createElement('img');
+                    img.alt = productName;
+                    // Lazy loading : seule la 1ère image charge immédiatement
+                    if (idx === 0) {
+                        img.src = imgSrc;
+                    } else {
+                        img.dataset.src = imgSrc;
+                        img.loading = 'lazy';
+                    }
+                    img.onerror = function() {
+                        this.parentElement.innerHTML = `<i class="fas fa-box-open placeholder-icon"></i>`;
+                    };
+                    slide.appendChild(img);
+                    track.appendChild(slide);
+                });
+            }
+
+            carousel.appendChild(track);
+
+            // Si plus d'une image, ajouter navigation
+            if (images && images.length > 1) {
+                // Compteur
+                const counter = document.createElement('div');
+                counter.className = 'carousel-counter';
+                counter.textContent = `1/${images.length}`;
+                carousel.appendChild(counter);
+
+                // Flèches
+                const prevBtn = document.createElement('button');
+                prevBtn.className = 'carousel-btn prev';
+                prevBtn.innerHTML = '<i class="fas fa-chevron-left"></i>';
+                carousel.appendChild(prevBtn);
+
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'carousel-btn next';
+                nextBtn.innerHTML = '<i class="fas fa-chevron-right"></i>';
+                carousel.appendChild(nextBtn);
+
+                let currentIndex = 0;
+                const totalSlides = images.length;
+
+                // Fonction de chargement lazy d'une image
+                function ensureImageLoaded(index) {
+                    const img = track.children[index].querySelector('img');
+                    if (img && !img.src && img.dataset.src) {
+                        img.src = img.dataset.src;
+                    }
+                }
+
+                function updateCarousel() {
+                    ensureImageLoaded(currentIndex);
+                    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                    counter.textContent = `${currentIndex + 1}/${totalSlides}`;
+                    // Mettre à jour les miniatures actives
+                    const thumbs = wrapper.querySelectorAll('.thumb');
+                    thumbs.forEach((t, i) => t.classList.toggle('active', i === currentIndex));
+                }
+
+                prevBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                    updateCarousel();
+                });
+
+                nextBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    currentIndex = (currentIndex + 1) % totalSlides;
+                    updateCarousel();
+                });
+
+                // Clic sur image → lightbox
+                carousel.addEventListener('click', (e) => {
+                    if (e.target.tagName === 'IMG') {
+                        openLightbox(images, currentIndex);
+                    }
+                });
+
+                // ===== SWIPE TACTILE (mobile) =====
+                let touchStartX = 0;
+                let touchEndX = 0;
+                carousel.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                carousel.addEventListener('touchend', (e) => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    const diff = touchStartX - touchEndX;
+                    if (Math.abs(diff) > 50) {
+                        if (diff > 0) {
+                            currentIndex = (currentIndex + 1) % totalSlides;
+                        } else {
+                            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                        }
+                        updateCarousel();
+                    }
+                });
+
+                wrapper.appendChild(carousel);
+
+                // ===== MINIATURES (thumbnails) =====
+                const thumbsContainer = document.createElement('div');
+                thumbsContainer.className = 'carousel-thumbs';
+                images.forEach((imgSrc, i) => {
+                    const thumb = document.createElement('div');
+                    thumb.className = `thumb ${i === 0 ? 'active' : ''}`;
+                    thumb.dataset.index = i;
+                    thumb.innerHTML = `<img src="${imgSrc}" alt="miniature ${i+1}" loading="lazy" onerror="this.style.display='none'">`;
+                    thumb.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        currentIndex = i;
+                        updateCarousel();
+                    });
+                    thumbsContainer.appendChild(thumb);
+                });
+                wrapper.appendChild(thumbsContainer);
+
+                // Pré-charger la 2ème image après 1s (pour fluidité)
+                setTimeout(() => ensureImageLoaded(1), 1000);
+            } else {
+                wrapper.appendChild(carousel);
+                // Clic sur image → lightbox (même s'il n'y a qu'une image)
+                if (images && images.length === 1) {
+                    carousel.addEventListener('click', (e) => {
+                        if (e.target.tagName === 'IMG') {
+                            openLightbox(images, 0);
+                        }
+                    });
+                }
+            }
+
+            return wrapper;
+        }
+
+        // ==========================================
+        // FONCTION D'AFFICHAGE DES PRODUITS
+        // ==========================================
+        function getBadgeHTML(badge) {
+            if (!badge) return '';
+            const badges = {
+                urgent: { class: 'badge-urgent', text: '🔥 URGENT' },
+                promo: { class: 'badge-promo', text: '⭐ PROMO' },
+                new: { class: 'badge-new', text: '✨ NOUVEAU' },
+                stock: { class: 'badge-stock', text: '⚡ STOCK LIMITÉ' }
+            };
+            const b = badges[badge];
+            if (!b) return '';
+            return `<div class="product-badge ${b.class}">${b.text}</div>`;
+        }
+
+        function displayProducts(filterCategory = "Tous", searchQuery = "", sortBy = "default") {
+            productGrid.innerHTML = ''; 
+            
+            let filteredProducts = productsData.filter(product => {
+                const matchCategory = filterCategory === "Tous" || product.category === filterCategory;
+                const matchSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                    product.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchCategory && matchSearch;
+            });
+
+            // Tri
+            if (sortBy === "price-asc") {
+                filteredProducts.sort((a, b) => a.price - b.price);
+            } else if (sortBy === "price-desc") {
+                filteredProducts.sort((a, b) => b.price - a.price);
+            } else if (sortBy === "name-asc") {
+                filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+            } else if (sortBy === "name-desc") {
+                filteredProducts.sort((a, b) => b.name.localeCompare(a.name));
+            }
+
+            if (filteredProducts.length === 0) {
+                productGrid.innerHTML = '<p style="text-align:center; width:100%; color:#888;">Aucun produit trouvé.</p>';
+                return;
+            }
+
+            filteredProducts.forEach((product, idx) => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                // Animation d'apparition (délai progressif)
+                setTimeout(() => card.classList.add('fade-in'), idx * 40);
+
+                // Créer le carrousel avec miniatures
+                const carousel = createCarousel(product.images, product.name);
+                
+                // Ajouter le badge s'il y en a un
+                const badgeHTML = getBadgeHTML(product.badge);
+                if (badgeHTML) {
+                    const badgeEl = document.createElement('div');
+                    badgeEl.innerHTML = badgeHTML;
+                    carousel.appendChild(badgeEl.firstChild);
+                }
+                
+                card.appendChild(carousel);
+
+                // Message WhatsApp
+                const message = `Bonjour DL IMPORT EXPORT, je suis intéressé par :\n\n📦 Produit : ${product.name}\n🏷️ Catégorie : ${product.category}\n💰 Prix Unitaire : $${product.price} USD\n📦 Prix de Gros : $${product.wholesale} USD\n\nMerci de me contacter pour finaliser la commande.`;
+                const encodedMessage = encodeURIComponent(message);
+                const waLink = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+                // Message pour partage
+                const shareMessage = `Découvrez ce produit chez DL IMPORT EXPORT : ${product.name} à seulement $${product.price} USD !`;
+                const shareLink = `https://wa.me/?text=${encodeURIComponent(shareMessage + ' ' + window.location.href)}`;
+
+                // Bloc d'informations
+                const infoDiv = document.createElement('div');
+                infoDiv.className = 'product-info';
+                infoDiv.innerHTML = `
+                    <h3>${product.name}</h3>
+                    <div class="product-desc">
+                        <span class="desc-text">${product.description.replace(/\n/g, '<br>')}</span>
+                        <button class="btn-voir-plus" onclick="toggleDescription(this)">Voir plus</button>
+                    </div>
+                    <div class="prices">
+                        <div class="price-unit">Détail : <strong>$${product.price} USD</strong></div>
+                        <div class="price-wholesale">Gros : <strong>$${product.wholesale} USD</strong> / unité</div>
+                    </div>
+                    <a href="${waLink}" class="btn-buy" target="_blank">
+                        <i class="fab fa-whatsapp"></i> Commander
+                    </a>
+                    <a href="${shareLink}" class="btn-share" target="_blank">
+                        <i class="fas fa-share-alt"></i> Partager
+                    </a>
+                `;
+                card.appendChild(infoDiv);
+
+                productGrid.appendChild(card);
+            });
+        }
+
+        // Toggle description
+        window.toggleDescription = function(button) {
+            const descContainer = button.parentElement;
+            if (descContainer.classList.contains('expanded')) {
+                descContainer.classList.remove('expanded');
+                button.textContent = 'Voir plus';
+            } else {
+                descContainer.classList.add('expanded');
+                button.textContent = 'Voir moins';
+            }
+        };
+
+        // Événements
+        filterContainer.addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (btn) {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                displayProducts(btn.dataset.filter, searchInput.value, sortSelect.value);
+            }
+        });
+
+        searchInput.addEventListener('input', (e) => {
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            displayProducts(activeFilter, e.target.value, sortSelect.value);
+        });
+
+        sortSelect.addEventListener('change', (e) => {
+            const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+            displayProducts(activeFilter, searchInput.value, e.target.value);
+        });
+
+        // Affichage initial
+        displayProducts();
+
+        // ==========================================
+        // 4. AVIS CLIENTS
+        // ==========================================
+        const reviewsGrid = document.getElementById('reviewsGrid');
+
+        function displayReviews() {
+            reviewsGrid.innerHTML = '';
+            reviewsData.forEach(review => {
+                const card = document.createElement('div');
+                card.className = 'review-card';
+                
+                let starsHTML = '';
+                for (let i = 0; i < 5; i++) {
+                    starsHTML += i < review.rating ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>';
+                }
+                const initials = review.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+                card.innerHTML = `
+                    <div class="review-header">
+                        <div class="review-avatar">${initials}</div>
+                        <div>
+                            <div class="review-author">${review.name}</div>
+                            <div class="review-location">${review.location}</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">${starsHTML}</div>
+                    <p class="review-text">"${review.text}"</p>
+                    <div class="review-date">${review.date}</div>
+                `;
+                reviewsGrid.appendChild(card);
+            });
+        }
+
+        displayReviews();
+
+    </script>
+</body>
+</html>
